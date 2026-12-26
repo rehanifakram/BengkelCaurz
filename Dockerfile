@@ -1,19 +1,20 @@
-FROM php:8.4-cli-bookworm-slim
+FROM php:8.4-cli-alpine
 
 ENV APP_ROOT=/app \
     PORT=8000 \
     COMPOSER_ALLOW_SUPERUSER=1 \
     PHP_CLI_SERVER_WORKERS=4
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apk add --no-cache \
         git \
         unzip \
-        libsqlite3-dev \
-        libonig-dev \
+        sqlite-dev \
+        oniguruma-dev \
         libxml2-dev \
         libzip-dev \
+        $PHPIZE_DEPS \
     && docker-php-ext-install pdo_sqlite mbstring xml zip pcntl \
-    && rm -rf /var/lib/apt/lists/*
+    && apk del $PHPIZE_DEPS
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
