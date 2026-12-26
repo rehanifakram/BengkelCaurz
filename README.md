@@ -134,10 +134,8 @@ Tabel utama aplikasi: `users`, `customers`, `motorcycles`, `services`, `sparepar
 
 ## Deployment
 
-Aplikasi produksi berjalan di Railway: **https://bengkelcaurz-production.up.railway.app**
-
-Lihat [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md) untuk panduan deployment.
+Aplikasi berjalan di Railway: **https://bengkelcaurz-production.up.railway.app**
 
 ## Lisensi
 
-Dirilis di bawah [MIT License](https://opensource.org/licenses/MIT).
+[MIT License](https://opensource.org/licenses/MIT).
