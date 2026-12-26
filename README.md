@@ -61,7 +61,7 @@ Aplikasi memiliki **tiga peran pengguna** dengan hak akses berbeda: **Pemilik**,
 
 - **Backend:** PHP 8.3+, Laravel 13
 - **Database:** MySQL (utf8mb4)
-- **Frontend:** Blade, Tailwind CSS 4, Vite, Lucide Icons
+- **Frontend:** Blade, Tailwind CSS, Lucide Icons
 - **Deployment:** Railway (Docker)
 - **Autentikasi:** Session-based dengan role middleware (`pemilik`, `staf`, `pelanggan`)
 
@@ -77,7 +77,7 @@ Aplikasi memiliki **tiga peran pengguna** dengan hak akses berbeda: **Pemilik**,
 
 ## Instalasi Lokal
 
-**Prasyarat:** PHP 8.3+, Composer, Node.js 20+, MySQL
+**Prasyarat:** PHP 8.3+, Composer, MySQL
 
 ```bash
 # 1. Clone repositori
@@ -86,7 +86,6 @@ cd BengkelCaurz
 
 # 2. Install dependensi
 composer install
-npm install
 
 # 3. Siapkan environment
 cp .env.example .env
@@ -103,10 +102,7 @@ php artisan key:generate
 # 5. Buat database lalu jalankan migrasi dan seeder
 php artisan migrate --seed
 
-# 6. Build aset frontend
-npm run build
-
-# 7. Jalankan aplikasi
+# 6. Jalankan aplikasi
 php artisan serve
 ```
 
