@@ -1,20 +1,17 @@
-# Deploy BengkelCaurz ke Railway (Free Plan + SQLite Persisten)
+# Deploy BengkelCaurz ke Railway (MySQL)
 
-Presentasi & aplikasi ini bisa dijalankan gratis di **Railway Free** ($0/bulan, kredit $5/bulan, tanpa kartu kredit).
-SQLite dipilih agar tidak perlu database berbayar; file database disimpan di **Volume persisten `/data`** supaya booking & work order tidak hilang saat service sleep/redeploy.
+Aplikasi produksi berjalan di Railway dengan **MySQL** sebagai database dan Docker (`Dockerfile` + `railway.json`) sebagai builder.
 
 ## 1. Siapkan Project
-1. Login ke https://railway.com dengan akun GitHub yang memiliki repo `rehanifakram/BengkelCaurz`.
+
+1. Login ke [railway.com](https://railway.com) dengan akun GitHub yang memiliki repo `rehanifakram/BengkelCaurz`.
 2. **New Project → Deploy from GitHub repo → pilih `rehanifakram/BengkelCaurz`**.
 3. Railway otomatis mendeteksi `Dockerfile` + `railway.json`.
+4. Di project yang sama, tambahkan **New → Database → MySQL**.
 
-## 2. Tambah Volume (wajib, gratis 0,5 GB)
-1. Di halaman project (**Architecture**) klik **Add → Volume**, lalu pilih service `BengkelCaurz`.
-2. **Mount Path: `/data`** (Free plan maksimal 1 volume per project — pakai hanya untuk ini).
-3. Volume ini menyimpan `/data/database.sqlite` beserta sesi/cache/queue database.
+## 2. Environment Variables
 
-## 3. Set Environment Variables
-Buka **Variables → Raw Editor** lalu isi:
+Buka service aplikasi → **Variables → Raw Editor**, lalu isi:
 
 ```dotenv
 APP_NAME=BengkelCaurz
@@ -23,8 +20,12 @@ APP_DEBUG=false
 APP_KEY=base64:PASTE_GENERATED_KEY_HERE
 APP_URL=https://bengkelcaurz-production.up.railway.app
 
-DB_CONNECTION=sqlite
-DB_DATABASE=/data/database.sqlite
+DB_CONNECTION=mysql
+DB_HOST=mysql.railway.internal
+DB_PORT=3306
+DB_DATABASE=railway
+DB_USERNAME=root
+DB_PASSWORD=ISI_PASSWORD_MYSQL_RAILWAY
 
 SESSION_DRIVER=database
 SESSION_SECURE_COOKIE=true
@@ -34,21 +35,24 @@ LOG_CHANNEL=stderr
 PHP_CLI_SERVER_WORKERS=4
 ```
 
-> `APP_KEY` **jangan di-commit** ke GitHub (repo ini public). Generate lokal dengan
-> `php artisan key:generate` atau gunakan kunci yang sudah disiapkan di chat.
+> `APP_KEY` dan `DB_PASSWORD` **jangan di-commit** ke GitHub (repo ini public).
+> Generate `APP_KEY` lokal dengan `php artisan key:generate`.
+> Nilai `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` diambil dari service MySQL Railway (tab Variables).
 
-## 4. Generate Domain & Verifikasi
-1. **Settings → Networking → Generate Domain** → salin link `https://....up.railway.app` dan masukkan ke `APP_URL` di atas, lalu **Redeploy** sekali.
-2. Tunggu deploy selesai (build Docker + `migrate --force` + seed pertama kali).
+## 3. Generate Domain & Verifikasi
+
+1. Service aplikasi → **Settings → Networking → Generate Domain** → salin URL `https://....up.railway.app` ke `APP_URL`, lalu **Redeploy**.
+2. Tunggu deploy selesai. `railway/start.sh` akan menunggu MySQL siap, menjalankan `php artisan migrate --force`, dan seed data demo hanya jika tabel `users` masih kosong.
 3. Buka link, lalu cek:
    - `/login` → tampil halaman login BengkelCaurz
    - `/register` → tampil halaman register pelanggan
-   - Login sebagai `pemilik@bengkelcaurz.test` / `password` → `/dashboard`, `/customers`, `/services`, `/suppliers`, `/users`, `/spareparts`, `/work-orders`, `/work-orders/1`, `/reports`
+   - Login sebagai `pemilik@bengkelcaurz.test` / `password` → `/dashboard`, `/customers`, `/services`, `/suppliers`, `/users`, `/spareparts`, `/work-orders`, `/reports`
    - Logout, login sebagai `pelanggan@bengkelcaurz.test` / `password` → `/my-motorcycles`, `/my-bookings`
-   - Refresh/redeploy ulang → data tetap ada (dibaca dari `/data/database.sqlite`)
+   - Redeploy ulang → data tetap tersimpan di MySQL.
 
 ## Catatan
-- **Cold start:** Free plan sleep setelah 5–10 menit tanpa traffic; request pertama bangun container (beberapa detik) dan menjalankan `migrate --force` (idempoten), seed **hanya jika tabel `users` kosong**.
-- **Backup data:** unduh `/data/database.sqlite` via `railway volume files` / `railway ssh`, atau ekspor laporan lewat `/reports/export-csv`.
-- **Keamanan demo:** ketiga akun demo memakai password `password` sesuai permintaan; jangan dipakai untuk data produksi nyata.
-- **Biaya:** kredit $5/bulan Railway Free jauh lebih dari cukup untuk demo ini; service serverless berhenti ditagih saat sleep.
+
+- **Cold start:** request pertama setelah service sleep bisa lebih lambat karena container perlu bangun kembali.
+- **Akses database dari luar Railway:** aktifkan **TCP Proxy** pada service MySQL, lalu gunakan host/port publik tersebut untuk tools seperti phpMyAdmin, DBeaver, atau TablePlus. Kredensial tetap memakai user/password MySQL Railway.
+- **Backup data:** lakukan dari service MySQL Railway (tab Data/Backups) atau ekspor laporan lewat `/reports/export-csv`.
+- **Keamanan demo:** ketiga akun demo memakai password `password` sesuai kebutuhan presentasi; jangan dipakai untuk data produksi nyata.

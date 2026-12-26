@@ -10,7 +10,6 @@
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Record Purchase (Pemilik & Staf) -->
         <div class="rounded-lg border border-border bg-card shadow-sm p-6 h-fit">
             <h3 class="text-base font-semibold tracking-tight mb-4">Catat Pembelian Sparepart</h3>
             <form method="POST" action="{{ route('purchases.store') }}" class="space-y-3.5">
@@ -56,7 +55,6 @@
             </form>
         </div>
 
-        <!-- Sparepart List -->
         <div class="lg:col-span-2 rounded-lg border border-border bg-card shadow-sm overflow-hidden flex flex-col">
             <div class="px-6 py-4 border-b border-border flex items-center justify-between">
                 <h3 class="text-base font-semibold tracking-tight">Daftar Sparepart &amp; Stok Oli</h3>
@@ -133,7 +131,6 @@
         </div>
     </div>
 
-    <!-- Recent Purchases -->
     <div class="rounded-lg border border-border bg-card shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-border">
             <h3 class="text-base font-semibold tracking-tight">Riwayat Pembelian Sparepart</h3>

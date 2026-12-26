@@ -10,7 +10,6 @@
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Add Customer Form -->
         <div class="rounded-lg border border-border bg-card shadow-sm p-6 h-fit">
             <h3 class="text-base font-semibold tracking-tight mb-4">Tambah Pelanggan Baru</h3>
             <form method="POST" action="{{ route('customers.store') }}" class="space-y-3.5">
@@ -36,7 +35,6 @@
             </form>
         </div>
 
-        <!-- Customer List -->
         <div class="lg:col-span-2 space-y-4">
             <form method="GET" action="{{ route('customers.index') }}" class="rounded-lg border border-border bg-card shadow-sm p-3 flex items-center gap-2">
                 <i data-lucide="search" class="w-4 h-4 text-muted-foreground ml-1 shrink-0"></i>

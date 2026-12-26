@@ -1,58 +1,147 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# BengkelCaurz
 
-## About Laravel
+**Sistem Informasi Manajemen Bengkel Motor Berbasis Web**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Aplikasi pencatatan pelanggan, booking servis, pengerjaan work order, stok sparepart, dan laporan keuangan bengkel.
+Dibangun dengan **Laravel** dan **MySQL** untuk Tugas Besar Praktikum Pemrograman Aplikasi Web (PAW).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-bengkelcaurz--production.up.railway.app-2ea44f?style=flat-square&logo=railway&logoColor=white)](https://bengkelcaurz-production.up.railway.app)
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+</div>
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tentang Proyek
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+BengkelCaurz membantu bengkel motor mengelola operasional harian dalam satu aplikasi: dari pelanggan mendaftar dan booking servis sendiri, mekanik/staf mencatat pengerjaan, hingga pemilik memantau pendapatan lewat dashboard dan laporan yang bisa diekspor.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Aplikasi memiliki **tiga peran pengguna** dengan hak akses berbeda: **Pemilik**, **Staf**, dan **Pelanggan**.
 
-## Agentic Development
+### Tampilan Aplikasi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Dashboard | Pengerjaan & Booking |
+| :---: | :---: |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Pengerjaan & Booking](docs/screenshots/work-orders.png) |
+
+| Laporan & Export |
+| :---: |
+| ![Laporan](docs/screenshots/reports.png) |
+
+## Fitur Utama
+
+### Pemilik
+- Dashboard ringkasan pengerjaan dan pendapatan
+- Kelola data pelanggan beserta motornya
+- Kelola layanan & harga jasa
+- Kelola sparepart, stok, dan catat pembelian
+- Kelola supplier / rekanan
+- Kelola pengguna (staf & pelanggan)
+- Kelola work order: ubah status, biaya bubut, tambah/hapus jasa dan sparepart
+- Laporan pendapatan dengan filter, export CSV, dan cetak
+
+### Staf
+- Dashboard ringkasan pengerjaan
+- Tambah dan kelola data pelanggan & motor
+- Buat dan kelola work order
+- Catat pembelian sparepart
+
+### Pelanggan
+- Registrasi akun dan login
+- Kelola daftar motor pribadi
+- Buat booking servis
+- Lihat detail dan batalkan booking
+
+## Teknologi
+
+- **Backend:** PHP 8.3+, Laravel 13
+- **Database:** MySQL (utf8mb4)
+- **Frontend:** Blade, Tailwind CSS 4, Vite, Lucide Icons
+- **Deployment:** Railway (Docker)
+- **Autentikasi:** Session-based dengan role middleware (`pemilik`, `staf`, `pelanggan`)
+
+## Akun Demo
+
+| Peran | Email | Password |
+| --- | --- | --- |
+| Pemilik | `pemilik@bengkelcaurz.test` | `password` |
+| Staf | `staf@bengkelcaurz.test` | `password` |
+| Pelanggan | `pelanggan@bengkelcaurz.test` | `password` |
+
+> Akun demo hanya untuk keperluan pengujian dan presentasi.
+
+## Instalasi Lokal
+
+**Prasyarat:** PHP 8.3+, Composer, Node.js 20+, MySQL
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone repositori
+git clone https://github.com/rehanifakram/BengkelCaurz.git
+cd BengkelCaurz
 
-php artisan boost:install
+# 2. Install dependensi
+composer install
+npm install
+
+# 3. Siapkan environment
+cp .env.example .env
+php artisan key:generate
+
+# 4. Sesuaikan koneksi database di .env
+#    DB_CONNECTION=mysql
+#    DB_HOST=127.0.0.1
+#    DB_PORT=3306
+#    DB_DATABASE=bengkelcaurz
+#    DB_USERNAME=root
+#    DB_PASSWORD=
+
+# 5. Buat database lalu jalankan migrasi dan seeder
+php artisan migrate --seed
+
+# 6. Build aset frontend
+npm run build
+
+# 7. Jalankan aplikasi
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka `http://localhost:8000` lalu login menggunakan salah satu akun demo di atas.
 
-## Contributing
+## Struktur Proyek
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
+app/
+├── Http/
+│   ├── Controllers/     # Auth, Dashboard, Customer, WorkOrder, Sparepart, Service, Supplier, Report, User, CustomerPortal
+│   └── Middleware/      # RoleMiddleware
+├── Models/              # Customer, Motorcycle, Service, Sparepart, WorkOrder, User, dll.
+database/
+├── migrations/          # Skema tabel aplikasi
+└── seeders/             # DatabaseSeeder (akun demo & data contoh)
+resources/views/
+├── auth/                # Login & register
+├── customer-portal/     # Halaman pelanggan
+├── work-orders/         # Daftar, buat, dan detail work order
+├── reports/             # Laporan & cetak
+└── layouts/             # Layout utama
+routes/web.php           # Semua route aplikasi
+```
 
-## Code of Conduct
+## Skema Database
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Tabel utama aplikasi: `users`, `customers`, `motorcycles`, `services`, `spareparts`, `suppliers`, `work_orders`, `work_order_services`, `work_order_spareparts`, `sparepart_purchases`.
 
-## Security Vulnerabilities
+## Deployment
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Aplikasi produksi berjalan di Railway: **https://bengkelcaurz-production.up.railway.app**
 
-## License
+Lihat [DEPLOY_RAILWAY.md](DEPLOY_RAILWAY.md) untuk panduan deployment.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Lisensi
+
+Dirilis di bawah [MIT License](https://opensource.org/licenses/MIT).

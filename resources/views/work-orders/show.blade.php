@@ -88,7 +88,6 @@
                 </form>
             </div>
 
-            <!-- Spareparts -->
             <div class="rounded-lg border border-border bg-card shadow-sm overflow-hidden">
                 <div class="px-6 py-4 border-b border-border flex items-center justify-between">
                     <h3 class="text-base font-semibold tracking-tight">Sparepart &amp; Oli</h3>
@@ -146,7 +145,6 @@
             </div>
         </div>
 
-        <!-- Right: Machining Fee & Summary -->
         <div class="space-y-6">
             <div class="rounded-lg border border-border bg-card shadow-sm p-6">
                 <h3 class="text-base font-semibold tracking-tight mb-3">Biaya Bubutan</h3>

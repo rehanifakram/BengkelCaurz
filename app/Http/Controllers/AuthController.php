@@ -72,7 +72,6 @@ class AuthController extends Controller
                 'role' => 'pelanggan',
             ]);
 
-            // Claim walk-in customer record if workshop registered the same phone number earlier.
             $existingCustomer = Customer::whereNull('user_id')
                 ->where('phone', trim($data['phone']))
                 ->first();
