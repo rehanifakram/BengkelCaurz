@@ -13,7 +13,7 @@ RUN apk add --no-cache \
         libxml2-dev \
         libzip-dev \
         $PHPIZE_DEPS \
-    && docker-php-ext-install pdo_sqlite mbstring xml zip pcntl \
+    && docker-php-ext-install pdo_mysql pdo_sqlite mbstring xml zip pcntl \
     && apk del $PHPIZE_DEPS
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
