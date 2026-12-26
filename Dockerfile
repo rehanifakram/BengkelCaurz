@@ -22,10 +22,13 @@ WORKDIR /app
 
 # Install dependencies first for better layer caching
 COPY composer.json composer.lock ./
-RUN APP_KEY="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" \
-    composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts
 
 COPY . .
+
+# Run composer scripts now that artisan and app/ are present
+RUN APP_KEY="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" \
+    composer dump-autoload --optimize --no-interaction
 
 RUN mkdir -p /data \
         storage/framework/cache/data \
