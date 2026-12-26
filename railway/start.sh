@@ -30,12 +30,6 @@ php artisan migrate --force --no-interaction
 # Seed demo accounts & sample data only when the database is empty.
 if [ "$DB_CONNECTION" = "mysql" ]; then
     USERS="$(php -r 'try { $p = new PDO("mysql:host=".getenv("DB_HOST").";port=".(getenv("DB_PORT") ?: "3306").";dbname=".getenv("DB_DATABASE"), getenv("DB_USERNAME"), getenv("DB_PASSWORD")); echo (int) $p->query("SELECT COUNT(*) FROM users")->fetchColumn(); } catch (Throwable $e) { echo 0; }' 2>/dev/null || echo 0)"
-else
-    DB_PATH="${DB_DATABASE:-/data/database.sqlite}"
-    mkdir -p "$(dirname "$DB_PATH")"
-    touch "$DB_PATH"
-    export DB_DATABASE="$DB_PATH"
-    USERS="$(php -r 'try { $p = new PDO("sqlite:" . getenv("DB_DATABASE")); echo (int) $p->query("SELECT COUNT(*) FROM users")->fetchColumn(); } catch (Throwable $e) { echo 0; }' 2>/dev/null || echo 0)"
 fi
 
 if [ "$USERS" -eq 0 ]; then
