@@ -25,8 +25,10 @@ class WorkOrderController extends Controller
 
         $workOrders = WorkOrder::with(['customer', 'motorcycle', 'staff'])
             ->when($search, function ($query) use ($search) {
-                $query->whereHas('customer', fn ($q) => $q->where('name', 'like', "%{$search}%"))
-                    ->orWhereHas('motorcycle', fn ($q) => $q->where('plate_number', 'like', "%{$search}%"));
+                $query->where(function ($sub) use ($search) {
+                    $sub->whereHas('customer', fn ($q) => $q->where('name', 'like', "%{$search}%"))
+                        ->orWhereHas('motorcycle', fn ($q) => $q->where('plate_number', 'like', "%{$search}%"));
+                });
             })
             ->when($status, fn ($query) => $query->where('status', $status))
             ->when($date, fn ($query) => $query->whereDate('booking_date', $date))
@@ -91,6 +93,9 @@ class WorkOrderController extends Controller
             'status' => ['required', 'in:' . implode(',', WorkOrder::STATUSES)],
         ]);
 
+        if (! $workOrder->user_id) {
+            $workOrder->user_id = $request->user()->id;
+        }
         $workOrder->status = $data['status'];
         if ($data['status'] === 'Dibayar' && ! $workOrder->paid_at) {
             $workOrder->paid_at = now();
@@ -109,6 +114,9 @@ class WorkOrderController extends Controller
             'machining_fee.min' => 'Biaya bubutan tidak boleh negatif.',
         ]);
 
+        if (! $workOrder->user_id) {
+            $workOrder->user_id = $request->user()->id;
+        }
         $workOrder->machining_fee = $data['machining_fee'];
         $workOrder->recalculateTotal();
 
@@ -126,6 +134,9 @@ class WorkOrderController extends Controller
         $service = Service::findOrFail($data['service_id']);
         $price = $data['price'] ?? $service->base_price;
 
+        if (! $workOrder->user_id) {
+            $workOrder->user_id = $request->user()->id;
+        }
         $workOrder->services()->create([
             'service_id' => $service->id,
             'price' => $price,
@@ -164,7 +175,10 @@ class WorkOrderController extends Controller
             ]);
         }
 
-        DB::transaction(function () use ($workOrder, $sparepart, $data) {
+        DB::transaction(function () use ($request, $workOrder, $sparepart, $data) {
+            if (! $workOrder->user_id) {
+                $workOrder->user_id = $request->user()->id;
+            }
             $workOrder->spareparts()->create([
                 'sparepart_id' => $sparepart->id,
                 'qty' => $data['qty'],

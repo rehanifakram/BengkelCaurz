@@ -3,39 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <title>Laporan Pendapatan BengkelCaurz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('css/shadcn-theme.css') }}">
 </head>
-<body class="p-8 text-slate-800" onload="window.print()">
+<body class="p-8 bg-white text-[#1c1917] font-sans" onload="window.print()">
     <div class="max-w-3xl mx-auto">
-        <h1 class="text-2xl font-bold">Laporan Pendapatan — BengkelCaurz</h1>
-        <p class="text-sm text-slate-500 mb-6">Periode: {{ $from }} s/d {{ $to }}</p>
+        <header class="pb-5 mb-6 border-b border-[#e7e5e4] flex items-start justify-between gap-4">
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">Laporan Pendapatan: BengkelCaurz</h1>
+                <p class="text-sm text-[#78716c] mt-1">Periode: {{ $from }} s/d {{ $to }}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#16a34a]/10 text-[#16a34a]">
+                Dokumen Cetak
+            </span>
+        </header>
 
-        <table class="w-full text-sm border border-slate-300 mb-6">
-            <thead class="bg-slate-100">
-                <tr>
-                    <th class="border border-slate-300 px-3 py-2 text-left">Tanggal Bayar</th>
-                    <th class="border border-slate-300 px-3 py-2 text-left">Pelanggan</th>
-                    <th class="border border-slate-300 px-3 py-2 text-left">Motor</th>
-                    <th class="border border-slate-300 px-3 py-2 text-right">Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($paidOrders as $o)
-                <tr>
-                    <td class="border border-slate-300 px-3 py-2">{{ optional($o->paid_at)->format('d/m/Y') }}</td>
-                    <td class="border border-slate-300 px-3 py-2">{{ $o->customer->name }}</td>
-                    <td class="border border-slate-300 px-3 py-2">{{ $o->motorcycle->plate_number }} ({{ $o->motorcycle->model }})</td>
-                    <td class="border border-slate-300 px-3 py-2 text-right">Rp {{ number_format($o->total_amount, 0, ',', '.') }}</td>
-                </tr>
-                @endforeach
-            </tbody>
-            <tfoot>
-                <tr class="font-bold bg-slate-50">
-                    <td colspan="3" class="border border-slate-300 px-3 py-2 text-right">Total Pendapatan</td>
-                    <td class="border border-slate-300 px-3 py-2 text-right">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</td>
-                </tr>
-            </tfoot>
-        </table>
+        <div class="rounded-lg border border-[#e7e5e4] overflow-hidden">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-[#f5f5f4] text-[#57534e] text-xs uppercase border-b border-[#e7e5e4]">
+                    <tr>
+                        <th class="px-4 py-3 font-medium">Tanggal Bayar</th>
+                        <th class="px-4 py-3 font-medium">Pelanggan</th>
+                        <th class="px-4 py-3 font-medium">Motor</th>
+                        <th class="px-4 py-3 font-medium text-right">Total</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#e7e5e4]">
+                    @forelse($paidOrders as $o)
+                    <tr>
+                        <td class="px-4 py-3 tabular-nums">{{ optional($o->paid_at)->format('d/m/Y') }}</td>
+                        <td class="px-4 py-3 font-medium">{{ $o->customer->name }}</td>
+                        <td class="px-4 py-3">{{ $o->motorcycle->plate_number }} ({{ $o->motorcycle->model }})</td>
+                        <td class="px-4 py-3 text-right font-medium tabular-nums">Rp {{ number_format($o->total_amount, 0, ',', '.') }}</td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="4" class="px-4 py-6 text-center text-[#78716c]">Tidak ada transaksi pada periode ini.</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+                <tfoot>
+                    <tr class="font-semibold bg-[#f5f5f4] border-t border-[#e7e5e4]">
+                        <td colspan="3" class="px-4 py-3 text-right">Total Pendapatan</td>
+                        <td class="px-4 py-3 text-right tabular-nums text-[#16a34a]">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
     </div>
 </body>
 </html>
