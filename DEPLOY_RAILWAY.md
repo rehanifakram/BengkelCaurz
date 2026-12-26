@@ -9,7 +9,7 @@ SQLite dipilih agar tidak perlu database berbayar; file database disimpan di **V
 3. Railway otomatis mendeteksi `Dockerfile` + `railway.json`.
 
 ## 2. Tambah Volume (wajib, gratis 0,5 GB)
-1. Di service → **Settings → Volumes → Add Volume**.
+1. Di halaman project (**Architecture**) klik **Add → Volume**, lalu pilih service `BengkelCaurz`.
 2. **Mount Path: `/data`** (Free plan maksimal 1 volume per project — pakai hanya untuk ini).
 3. Volume ini menyimpan `/data/database.sqlite` beserta sesi/cache/queue database.
 
@@ -21,7 +21,7 @@ APP_NAME=BengkelCaurz
 APP_ENV=production
 APP_DEBUG=false
 APP_KEY=base64:PASTE_GENERATED_KEY_HERE
-APP_URL=https://<domain-yang-digenerate>.up.railway.app
+APP_URL=https://bengkelcaurz-production.up.railway.app
 
 DB_CONNECTION=sqlite
 DB_DATABASE=/data/database.sqlite
